@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' - 志愿填报系统'">志愿填报系统</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<nav th:fragment="navbar" class="navbar">
+    <a class="navbar-brand" th:href="@{/}">🎓 志愿填报系统</a>
+    <ul class="navbar-nav">
+        <li><a th:href="@{/}">首页</a></li>
+        <li><a th:href="@{/college/list}">院校查询</a></li>
+        <li><a th:href="@{/major/list}">专业查询</a></li>
+        <li><a th:href="@{/admission/data}">录取数据</a></li>
+        <li sec:authorize="hasAuthority('ROLE_STUDENT')"><a th:href="@{/recommend/index}">智能推荐</a></li>
+        <li sec:authorize="hasAuthority('ROLE_STUDENT')"><a th:href="@{/volunteer/fill}">志愿填报</a></li>
+        <li sec:authorize="hasAuthority('ROLE_STUDENT')"><a th:href="@{/user/info}">个人信息</a></li>
+        <li sec:authorize="hasAuthority('ROLE_ADMIN')"><a th:href="@{/admin/index}">后台管理</a></li>
+        <li sec:authorize="isAuthenticated()">
+            <form th:action="@{/logout}" method="post" style="display:inline">
+                <button type="submit" class="btn btn-outline btn-sm">退出</button>
+            </form>
+        </li>
+        <li sec:authorize="!isAuthenticated()"><a th:href="@{/login}">登录</a></li>
+        <li sec:authorize="!isAuthenticated()"><a th:href="@{/register}">注册</a></li>
+    </ul>
+</nav>
+
+<footer th:fragment="footer" style="text-align:center; padding:2rem; color:#9ca3af; font-size:0.8rem;">
+    © 2026 志愿填报系统 - Spring Boot 非前后端分离版
+</footer>
+</html>

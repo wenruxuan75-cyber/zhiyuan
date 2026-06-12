@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('专业表单')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:600px;">
+    <div class="card">
+        <h2 class="card-header" th:text="${major.id == null} ? '新增专业' : '编辑专业'"></h2>
+
+        <form th:action="@{/admin/major/save}" method="post">
+            <input type="hidden" name="id" th:value="${major.id}">
+
+            <div class="form-group">
+                <label>所属院校 <span style="color:#dc2626;">*</span></label>
+                <select name="collegeId" class="form-control" required>
+                    <option value="">请选择院校</option>
+                    <option th:each="c : ${colleges}"
+                            th:value="${c.id}"
+                            th:text="${c.name}"
+                            th:selected="${major.collegeId != null && major.collegeId == c.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>专业名称 <span style="color:#dc2626;">*</span></label>
+                <input type="text" name="name" class="form-control" th:value="${major.name}" required>
+            </div>
+            <div class="form-group">
+                <label>适配科类</label>
+                <select name="subjectType" class="form-control" th:value="${major.subjectType}">
+                    <option value="">请选择</option>
+                    <option value="物理" th:selected="${major.subjectType == '物理'}">物理</option>
+                    <option value="历史" th:selected="${major.subjectType == '历史'}">历史</option>
+                    <option value="文科" th:selected="${major.subjectType == '文科'}">文科</option>
+                    <option value="理科" th:selected="${major.subjectType == '理科'}">理科</option>
+                    <option value="文理兼收" th:selected="${major.subjectType == '文理兼收'}">文理兼收</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>学制</label>
+                <input type="text" name="duration" class="form-control" th:value="${major.duration}" placeholder="如：4年">
+            </div>
+            <div class="form-group">
+                <label>学费</label>
+                <input type="number" name="tuition" step="0.01" class="form-control" th:value="${major.tuition}" placeholder="元/年">
+            </div>
+            <div class="form-group">
+                <label>选科要求</label>
+                <input type="text" name="subjectRequirement" class="form-control" th:value="${major.subjectRequirement}" placeholder="如：物理+化学">
+            </div>
+            <div class="form-group">
+                <label>专业介绍</label>
+                <textarea name="description" class="form-control" rows="4" th:text="${major.description}"></textarea>
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a th:href="@{/admin/major/list}" class="btn btn-outline">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

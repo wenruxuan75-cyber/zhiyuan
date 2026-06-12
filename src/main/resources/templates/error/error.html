@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('错误')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:600px; margin-top:3rem; text-align:center;">
+    <div class="card">
+        <h1 style="font-size:4rem; color:#ef4444; margin-bottom:0.5rem;">⚠️</h1>
+        <h2 th:text="${status} ?: '系统错误'"></h2>
+        <p th:text="${message} ?: '发生了未知错误，请稍后重试'" style="color:#6b7280; margin:1rem 0;"></p>
+        <div style="display:flex; gap:0.5rem; justify-content:center;">
+            <a th:href="@{/}" class="btn btn-primary">返回首页</a>
+            <a th:href="@{/college/list}" class="btn btn-outline">院校查询</a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

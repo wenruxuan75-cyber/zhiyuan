@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('院校查询')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <h2 class="card-header">院校查询</h2>
+
+        <!-- 筛选栏 -->
+        <form class="filter-bar" th:action="@{/college/list}" method="get">
+            <div class="form-group">
+                <input type="text" name="name" class="form-control" placeholder="院校名称" th:value="${name}">
+            </div>
+            <div class="form-group">
+                <input type="text" name="province" class="form-control" placeholder="所在省份" th:value="${province}">
+            </div>
+            <div class="form-group">
+                <select name="level" class="form-control" th:value="${level}">
+                    <option value="">全部层次</option>
+                    <option value="本科" th:selected="${level == '本科'}">本科</option>
+                    <option value="专科" th:selected="${level == '专科'}">专科</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select name="type" class="form-control" th:value="${type}">
+                    <option value="">全部类型</option>
+                    <option value="公办" th:selected="${type == '公办'}">公办</option>
+                    <option value="民办" th:selected="${type == '民办'}">民办</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">查询</button>
+            <a th:href="@{/college/list}" class="btn btn-outline">重置</a>
+        </form>
+
+        <!-- 数据表格 -->
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>院校名称</th>
+                    <th>省份</th>
+                    <th>层次</th>
+                    <th>类型</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="college : ${page.records}">
+                    <td th:text="${college.name}"></td>
+                    <td th:text="${college.province}"></td>
+                    <td th:text="${college.level}"></td>
+                    <td th:text="${college.type}"></td>
+                    <td>
+                        <a th:href="@{/college/detail/{id}(id=${college.id})}" class="btn btn-outline btn-sm">查看详情</a>
+                    </td>
+                </tr>
+                <tr th:if="${page.records.empty}">
+                    <td colspan="5" style="text-align:center; color:#9ca3af;">暂无数据</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <!-- 分页 -->
+        <div style="text-align:center; color:#6b7280; font-size:0.85rem; margin-bottom:0.5rem;" th:if="${page.pages > 0}">
+            第 <span th:text="${page.current}"></span> / <span th:text="${page.pages}"></span> 页，共 <span th:text="${page.total}"></span> 条
+        </div>
+        <ul class="pagination">
+            <li th:if="${page.current > 1}">
+                <a th:href="@{/college/list(pageNum=${page.current - 1}, name=${name}, province=${province}, level=${level}, type=${type})}">上一页</a>
+            </li>
+            <li th:each="i : ${#numbers.sequence(1, page.pages)}" th:class="${i == page.current} ? 'active' : ''">
+                <a th:href="@{/college/list(pageNum=${i}, name=${name}, province=${province}, level=${level}, type=${type})}"
+                   th:text="${i}"></a>
+            </li>
+            <li th:if="${page.current < page.pages}">
+                <a th:href="@{/college/list(pageNum=${page.current + 1}, name=${name}, province=${province}, level=${level}, type=${type})}">下一页</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

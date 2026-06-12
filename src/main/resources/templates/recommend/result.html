@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('推荐结果')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 style="margin:0;">推荐志愿方案</h2>
+            <a th:href="@{/recommend/index}" class="btn btn-outline btn-sm">返回调整</a>
+        </div>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+        <div th:if="${recommendations != null && !recommendations.empty}">
+            <p style="color:#6b7280; margin-bottom:1rem;">
+                共推荐 <strong th:text="${recommendations.size()}"></strong> 个志愿方案，
+                请确认后前往<a th:href="@{/volunteer/fill}">志愿填报</a>页面添加。
+            </p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>志愿类型</th>
+                        <th>院校名称</th>
+                        <th>专业名称</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="v, iter : ${recommendations}">
+                        <td th:text="${iter.index + 1}"></td>
+                        <td>
+                            <span th:class="'badge badge-' + ${v.volunteerType == '冲' ? 'rush' : (v.volunteerType == '稳' ? 'stable' : 'guarantee')}"
+                                  th:text="${v.volunteerType}"></span>
+                        </td>
+                        <td th:text="${v.collegeName}"></td>
+                        <td th:text="${v.majorName}"></td>
+                        <td>
+                            <a th:href="@{/volunteer/add(collegeId=${v.collegeId}, majorId=${v.majorId}, volunteerType=${v.volunteerType})}"
+                               class="btn btn-success btn-sm">+ 加入志愿</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${recommendations != null && recommendations.empty}" class="alert alert-warning">
+            未找到匹配的推荐志愿，请调整分数、位次或推荐参数后重试。
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

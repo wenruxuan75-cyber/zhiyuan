@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('录取数据表单')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:600px;">
+    <div class="card">
+        <h2 class="card-header" th:text="${admission.id == null} ? '新增录取数据' : '编辑录取数据'"></h2>
+
+        <form th:action="@{/admin/admission/save}" method="post">
+            <input type="hidden" name="id" th:value="${admission.id}">
+
+            <div class="form-group">
+                <label>院校 <span style="color:#dc2626;">*</span></label>
+                <select name="collegeId" class="form-control" required>
+                    <option value="">请选择院校</option>
+                    <option th:each="c : ${colleges}"
+                            th:value="${c.id}"
+                            th:text="${c.name}"
+                            th:selected="${admission.collegeId != null && admission.collegeId == c.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>专业 <span style="color:#dc2626;">*</span></label>
+                <select name="majorId" class="form-control" required>
+                    <option value="">请选择专业</option>
+                    <option th:each="m : ${majors}"
+                            th:value="${m.id}"
+                            th:text="${m.name}"
+                            th:selected="${admission.majorId != null && admission.majorId == m.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>录取年份 <span style="color:#dc2626;">*</span></label>
+                <input type="number" name="year" class="form-control" th:value="${admission.year}" required placeholder="如：2024">
+            </div>
+            <div class="form-group">
+                <label>最低分数</label>
+                <input type="number" name="minScore" class="form-control" th:value="${admission.minScore}">
+            </div>
+            <div class="form-group">
+                <label>最低位次</label>
+                <input type="number" name="minRank" class="form-control" th:value="${admission.minRank}">
+            </div>
+            <div class="form-group">
+                <label>招生人数</label>
+                <input type="number" name="enrollment" class="form-control" th:value="${admission.enrollment}">
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a th:href="@{/admin/admission/list}" class="btn btn-outline">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

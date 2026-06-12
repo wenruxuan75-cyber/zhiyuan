@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('院校详情')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 class="card-header" th:text="'院校详情：' + college.name">院校详情</h2>
+            <a th:href="@{/college/list}" class="btn btn-outline btn-sm">返回列表</a>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.5rem;">
+            <div><strong>院校名称：</strong><span th:text="${college.name}"></span></div>
+            <div><strong>所在省份：</strong><span th:text="${college.province}"></span></div>
+            <div><strong>办学层次：</strong><span th:text="${college.level}"></span></div>
+            <div><strong>办学类型：</strong><span th:text="${college.type}"></span></div>
+        </div>
+
+        <div th:if="${college.description}" style="margin-bottom:1.5rem;">
+            <h4>院校简介</h4>
+            <p th:text="${college.description}" style="color:#4b5563; line-height:1.8;"></p>
+        </div>
+
+        <h3 style="font-size:1rem; margin-bottom:0.75rem;">开设专业</h3>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>专业名称</th>
+                    <th>学制</th>
+                    <th>学费</th>
+                    <th>选科要求</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="major : ${majors}">
+                    <td th:text="${major.name}"></td>
+                    <td th:text="${major.duration}"></td>
+                    <td>
+                        <span th:if="${major.tuition != null}" th:text="'¥' + ${#numbers.formatDecimal(major.tuition, 1, 2)}"></span>
+                        <span th:unless="${major.tuition != null}">-</span>
+                    </td>
+                    <td th:text="${major.subjectRequirement}"></td>
+                    <td>
+                        <a th:href="@{/volunteer/add(collegeId=${college.id}, majorId=${major.id}, volunteerType='稳')}"
+                           class="btn btn-success btn-sm"
+                           sec:authorize="hasRole('STUDENT')">+ 加入志愿</a>
+                    </td>
+                </tr>
+                <tr th:if="${majors.empty}">
+                    <td colspan="5" style="text-align:center; color:#9ca3af;">暂无专业数据</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

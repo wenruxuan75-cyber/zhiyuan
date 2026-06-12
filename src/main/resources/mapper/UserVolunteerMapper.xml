@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhiyuan.mapper.UserVolunteerMapper">
+
+    <select id="selectByUserIdWithDetail" resultType="com.example.zhiyuan.entity.UserVolunteer">
+        SELECT uv.*, c.name AS college_name, m.name AS major_name
+        FROM user_volunteer uv
+        LEFT JOIN college c ON uv.college_id = c.id
+        LEFT JOIN major m ON uv.major_id = m.id
+        WHERE uv.user_id = #{userId}
+        ORDER BY uv.sort_num ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('系统配置')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:800px;">
+    <div class="card">
+        <h2 class="card-header">系统配置</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>配置键</th>
+                    <th>配置值</th>
+                    <th>说明</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${configs}">
+                    <td th:text="${c.configKey}"></td>
+                    <td>
+                        <form th:action="@{/admin/config/update}" method="post" style="display:flex; gap:0.25rem;">
+                            <input type="hidden" name="key" th:value="${c.configKey}">
+                            <input type="text" name="value" th:value="${c.configValue}" class="form-control" style="width:100px;">
+                            <button type="submit" class="btn btn-primary btn-sm">保存</button>
+                        </form>
+                    </td>
+                    <td th:text="${c.configDesc}"></td>
+                    <td th:text="${c.configKey}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top:1rem; color:#9ca3af; font-size:0.8rem;">
+            ⚙️ 配置说明：max_volunteer_benke=本科最大志愿数；max_volunteer_zhuanke=专科最大志愿数；recommend_rush|stable|guarantee_ratio=推荐比例
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

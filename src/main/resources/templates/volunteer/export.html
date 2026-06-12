@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('志愿导出')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:800px;">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2 style="margin:0;">我的志愿表</h2>
+            <a th:href="@{/volunteer/fill}" class="btn btn-outline btn-sm">返回志愿列表</a>
+        </div>
+
+        <div th:if="${user}" style="margin:1rem 0; padding:1rem; background:#f9fafb; border-radius:6px;">
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.5rem;">
+                <div><strong>考生：</strong><span th:text="${user.username}"></span></div>
+                <div><strong>分数：</strong><span th:text="${user.score} ?: '未填'"></span></div>
+                <div><strong>位次：</strong><span th:text="${user.rankNum} ?: '未填'"></span></div>
+                <div><strong>科类：</strong><span th:text="${user.subjectType} ?: '未填'"></span></div>
+            </div>
+        </div>
+
+        <table class="table" th:if="${volunteers != null && !volunteers.empty}">
+            <thead>
+                <tr>
+                    <th>序号</th>
+                    <th>志愿类型</th>
+                    <th>院校名称</th>
+                    <th>专业名称</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="v, iter : ${volunteers}">
+                    <td th:text="${v.sortNum} ?: ${iter.index + 1}"></td>
+                    <td th:text="${v.volunteerType} ?: '-'"></td>
+                    <td th:text="${v.collegeName}"></td>
+                    <td th:text="${v.majorName}"></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${volunteers == null || volunteers.empty}" class="alert alert-warning">
+            暂无志愿数据，请先 <a th:href="@{/volunteer/fill}">填报志愿</a>。
+        </div>
+
+        <div style="margin-top:1.5rem; text-align:center;">
+            <button class="btn btn-primary" onclick="window.print();">🖨️ 打印志愿表</button>
+            <a th:href="@{/volunteer/exportPdf}" class="btn btn-success" style="margin-left:0.5rem;">📄 导出PDF</a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

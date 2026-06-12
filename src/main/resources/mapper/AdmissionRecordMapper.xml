@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhiyuan.mapper.AdmissionRecordMapper">
+
+    <select id="selectPageWithDetail" resultType="com.example.zhiyuan.entity.AdmissionRecord">
+        SELECT ar.*, c.name AS college_name, m.name AS major_name
+        FROM admission_record ar
+        LEFT JOIN college c ON ar.college_id = c.id
+        LEFT JOIN major m ON ar.major_id = m.id
+        <where>
+            <if test="collegeId != null">
+                AND ar.college_id = #{collegeId}
+            </if>
+            <if test="majorId != null">
+                AND ar.major_id = #{majorId}
+            </if>
+            <if test="year != null">
+                AND ar.year = #{year}
+            </if>
+        </where>
+        ORDER BY ar.year DESC, ar.college_id, ar.major_id
+    </select>
+
+    <select id="selectListWithDetail" resultType="com.example.zhiyuan.entity.AdmissionRecord">
+        SELECT ar.*, c.name AS college_name, m.name AS major_name
+        FROM admission_record ar
+        LEFT JOIN college c ON ar.college_id = c.id
+        LEFT JOIN major m ON ar.major_id = m.id
+        ORDER BY ar.year DESC, ar.college_id, ar.major_id
+    </select>
+
+</mapper>

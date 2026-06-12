@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('志愿填报')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <h2 class="card-header">模拟志愿填报</h2>
+
+        <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+        <div th:if="${msg}" class="alert alert-success" th:text="${msg}"></div>
+
+        <!-- 风险提示 -->
+        <div th:if="${risks}" style="margin-bottom:1rem;">
+            <div th:each="risk : ${risks}"
+                 th:class="${risk.contains('✓')} ? 'alert alert-success' : 'alert alert-warning'"
+                 th:text="${risk}"></div>
+        </div>
+
+        <!-- 已填报列表 -->
+        <div th:if="${volunteers != null && !volunteers.empty}">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+                <h3 style="font-size:1rem; margin:0;">已填报志愿（共 <span th:text="${#lists.size(volunteers)}"></span> 个）</h3>
+                <div style="display:flex; gap:0.5rem;">
+                    <form th:action="@{/volunteer/submit}" method="post" style="display:inline;" onsubmit="return confirm('提交后志愿将锁定，不可再修改，确定提交吗？');">
+                        <button type="submit" class="btn btn-primary btn-sm">提交志愿</button>
+                    </form>
+                    <a th:href="@{/volunteer/export}" class="btn btn-outline btn-sm">导出志愿表</a>
+                </div>
+            </div>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>序号</th>
+                        <th>志愿类型</th>
+                        <th>院校名称</th>
+                        <th>专业名称</th>
+                        <th>状态</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="v : ${volunteers}">
+                        <td>
+                            <input type="number" th:value="${v.sortNum}" style="width:60px;"
+                                   onchange="updateSort(this, [[${v.id}]])">
+                        </td>
+                        <td>
+                            <span th:class="'badge ' + (${v.volunteerType == '冲'} ? 'badge-rush' : (${v.volunteerType == '稳'} ? 'badge-stable' : 'badge-guarantee'))"
+                                  th:text="${v.volunteerType}"></span>
+                        </td>
+                        <td th:text="${v.collegeName}"></td>
+                        <td th:text="${v.majorName}"></td>
+                        <td>
+                            <span th:text="${v.status == 1} ? '已提交' : '草稿'" style="color:#6b7280; font-size:0.8rem;"></span>
+                        </td>
+                        <td>
+                            <a th:href="@{/volunteer/remove/{id}(id=${v.id})}" class="btn btn-danger btn-sm btn-delete" onclick="return confirm('确定删除此志愿？')">删除</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div th:if="${volunteers == null || volunteers.empty}" class="alert alert-info">
+            尚未填报任何志愿，请前往 <a th:href="@{/college/list}">院校查询</a> 或 <a th:href="@{/major/list}">专业查询</a> 添加志愿。
+        </div>
+
+        <hr style="margin:1.5rem 0; border:none; border-top:1px solid #e5e7eb;">
+        <p style="color:#6b7280; font-size:0.85rem;">
+            提示：可在院校详情页或专业查询页点击"+ 加入志愿"按钮添加志愿；点击删除按钮移除志愿；修改序号后自动保存排序。
+        </p>
+    </div>
+</div>
+
+<script>
+    function updateSort(input, id) {
+        var sortNum = input.value;
+        var form = document.createElement('form');
+        form.method = 'POST';
+        form.action = '/volunteer/sort';
+        form.style.display = 'none';
+
+        var idInput = document.createElement('input');
+        idInput.name = 'id';
+        idInput.value = id;
+
+        var sortInput = document.createElement('input');
+        sortInput.name = 'sortNum';
+        sortInput.value = sortNum;
+
+        form.appendChild(idInput);
+        form.appendChild(sortInput);
+        document.body.appendChild(form);
+        form.submit();
+    }
+</script>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

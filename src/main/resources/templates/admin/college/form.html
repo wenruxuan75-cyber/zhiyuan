@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('院校表单')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container" style="max-width:600px;">
+    <div class="card">
+        <h2 class="card-header" th:text="${college.id == null} ? '新增院校' : '编辑院校'"></h2>
+
+        <form th:action="@{/admin/college/save}" method="post">
+            <input type="hidden" name="id" th:value="${college.id}">
+
+            <div class="form-group">
+                <label>院校名称 <span style="color:#dc2626;">*</span></label>
+                <input type="text" name="name" class="form-control" th:value="${college.name}" required>
+            </div>
+            <div class="form-group">
+                <label>所在省份</label>
+                <input type="text" name="province" class="form-control" th:value="${college.province}">
+            </div>
+            <div class="form-group">
+                <label>办学层次</label>
+                <select name="level" class="form-control" th:value="${college.level}">
+                    <option value="">请选择</option>
+                    <option value="本科" th:selected="${college.level == '本科'}">本科</option>
+                    <option value="专科" th:selected="${college.level == '专科'}">专科</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>办学类型</label>
+                <select name="type" class="form-control" th:value="${college.type}">
+                    <option value="">请选择</option>
+                    <option value="公办" th:selected="${college.type == '公办'}">公办</option>
+                    <option value="民办" th:selected="${college.type == '民办'}">民办</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>院校简介</label>
+                <textarea name="description" class="form-control" rows="4" th:text="${college.description}"></textarea>
+            </div>
+
+            <div style="display:flex; gap:0.5rem;">
+                <button type="submit" class="btn btn-primary">保存</button>
+                <a th:href="@{/admin/college/list}" class="btn btn-outline">取消</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('后台管理')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <h2 class="card-header">后台管理</h2>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-top:1rem;">
+            <a th:href="@{/admin/user/list}" class="card" style="text-decoration:none; color:inherit; text-align:center; padding:2rem;">
+                <div style="font-size:2rem;">👥</div>
+                <div style="font-weight:600; margin-top:0.5rem;">用户管理</div>
+                <div style="font-size:0.8rem; color:#6b7280;">查看、禁用、重置密码</div>
+            </a>
+            <a th:href="@{/admin/college/list}" class="card" style="text-decoration:none; color:inherit; text-align:center; padding:2rem;">
+                <div style="font-size:2rem;">🏫</div>
+                <div style="font-weight:600; margin-top:0.5rem;">院校管理</div>
+                <div style="font-size:0.8rem; color:#6b7280;">新增、编辑、删除院校</div>
+            </a>
+            <a th:href="@{/admin/major/list}" class="card" style="text-decoration:none; color:inherit; text-align:center; padding:2rem;">
+                <div style="font-size:2rem;">📚</div>
+                <div style="font-weight:600; margin-top:0.5rem;">专业管理</div>
+                <div style="font-size:0.8rem; color:#6b7280;">新增、编辑、删除专业</div>
+            </a>
+            <a th:href="@{/admin/admission/list}" class="card" style="text-decoration:none; color:inherit; text-align:center; padding:2rem;">
+                <div style="font-size:2rem;">📊</div>
+                <div style="font-weight:600; margin-top:0.5rem;">录取数据管理</div>
+                <div style="font-size:0.8rem; color:#6b7280;">维护历年录取数据</div>
+            </a>
+            <a th:href="@{/admin/config}" class="card" style="text-decoration:none; color:inherit; text-align:center; padding:2rem;">
+                <div style="font-size:2rem;">⚙️</div>
+                <div style="font-weight:600; margin-top:0.5rem;">系统配置</div>
+                <div style="font-size:0.8rem; color:#6b7280;">最大志愿数、推荐比例</div>
+            </a>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

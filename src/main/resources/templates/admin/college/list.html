@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('院校管理')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 style="margin:0;">院校管理</h2>
+            <div style="display:flex; gap:0.5rem;">
+                <a th:href="@{/admin/college/add}" class="btn btn-primary btn-sm">+ 新增院校</a>
+                <form th:action="@{/admin/college/import}" method="post" enctype="multipart/form-data" style="display:inline;">
+                    <input type="file" name="file" accept=".xlsx" style="display:none;" onchange="this.form.submit()">
+                    <button type="button" class="btn btn-outline btn-sm" onclick="this.previousElementSibling.click()">批量导入</button>
+                </form>
+                <a th:href="@{/admin/index}" class="btn btn-outline btn-sm">返回</a>
+            </div>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>院校名称</th>
+                    <th>省份</th>
+                    <th>层次</th>
+                    <th>类型</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${page.records}">
+                    <td th:text="${c.id}"></td>
+                    <td th:text="${c.name}"></td>
+                    <td th:text="${c.province}"></td>
+                    <td th:text="${c.level}"></td>
+                    <td th:text="${c.type}"></td>
+                    <td style="display:flex; gap:0.25rem;">
+                        <a th:href="@{/admin/college/edit/} + ${c.id}" class="btn btn-outline btn-sm">编辑</a>
+                        <form th:action="@{/admin/college/delete/} + ${c.id}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm btn-delete">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${page.records.empty}">
+                    <td colspan="6" style="text-align:center; color:#9ca3af;">暂无数据</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="text-align:center; color:#6b7280; font-size:0.85rem; margin-bottom:0.5rem;" th:if="${page.pages > 0}">
+            第 <span th:text="${page.current}"></span> / <span th:text="${page.pages}"></span> 页，共 <span th:text="${page.total}"></span> 条
+        </div>
+        <ul class="pagination">
+            <li th:if="${page.current > 1}">
+                <a th:href="@{/admin/college/list(pageNum=${page.current - 1}}">上一页</a>
+            </li>
+            <li th:each="i : ${#numbers.sequence(1, page.pages)}" th:class="${i == page.current} ? 'active' : ''">
+                <a th:href="@{/admin/college/list(pageNum=${i})}" th:text="${i}"></a>
+            </li>
+            <li th:if="${page.current < page.pages}">
+                <a th:href="@{/admin/college/list(pageNum=${page.current + 1}}">下一页</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

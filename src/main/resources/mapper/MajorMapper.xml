@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zhiyuan.mapper.MajorMapper">
+
+    <select id="selectPageWithCollege" resultType="com.example.zhiyuan.entity.Major">
+        SELECT m.*, c.name AS college_name
+        FROM major m
+        LEFT JOIN college c ON m.college_id = c.id
+        <where>
+            <if test="name != null and name != ''">
+                AND m.name LIKE CONCAT('%', #{name}, '%')
+            </if>
+            <if test="collegeId != null">
+                AND m.college_id = #{collegeId}
+            </if>
+            <if test="subjectType != null and subjectType != ''">
+                AND m.subject_type = #{subjectType}
+            </if>
+        </where>
+        ORDER BY m.name ASC
+    </select>
+
+</mapper>

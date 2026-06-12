@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('智能推荐')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card" style="max-width:600px; margin:0 auto 1.5rem;">
+        <h2 class="card-header">智能志愿填报推荐</h2>
+
+        <div th:if="${user != null}">
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:0.75rem; margin-bottom:1rem;">
+                <div><strong>考生：</strong><span th:text="${user.username}"></span></div>
+                <div><strong>分数：</strong><span th:text="${user.score} ?: '未填写'"></span></div>
+                <div><strong>位次：</strong><span th:text="${user.rankNum} ?: '未填写'"></span></div>
+                <div><strong>科类：</strong><span th:text="${user.subjectType} ?: '未填写'"></span></div>
+            </div>
+
+            <div th:if="${user.score == null or user.rankNum == null}" class="alert alert-warning">
+                请先在<a th:href="@{/user/info}">个人信息</a>中填写分数和位次，才能生成推荐志愿。
+            </div>
+
+            <form th:action="@{/recommend/result}" method="get" th:if="${user.score != null and user.rankNum != null}">
+                <h4 style="margin-bottom:0.75rem;">自定义推荐参数</h4>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:0.75rem;">
+                    <div class="form-group">
+                        <label>冲刺比例</label>
+                        <input type="number" name="rushRatio" class="form-control" value="3" min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label>稳妥比例</label>
+                        <input type="number" name="stableRatio" class="form-control" value="4" min="0" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label>保底比例</label>
+                        <input type="number" name="guaranteeRatio" class="form-control" value="3" min="0" max="10">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="margin-top:0.75rem;">生成推荐志愿</button>
+                <a th:href="@{/recommend/custom}" class="btn btn-outline" style="margin-top:0.75rem; margin-left:0.5rem;">自定义偏好</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('首页')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card" style="text-align:center; padding:3rem;">
+        <h1 style="font-size:2rem; margin-bottom:1rem;">🎓 高考志愿填报系统</h1>
+        <p style="color:#6b7280; font-size:1.1rem; margin-bottom:2rem;">
+            轻量化、易部署的志愿填报辅助系统，支持智能推荐、风险检测、数据查询
+        </p>
+        <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+            <a th:href="@{/college/list}" class="btn btn-primary">🏫 院校查询</a>
+            <a th:href="@{/major/list}" class="btn btn-primary">📚 专业查询</a>
+            <a th:href="@{/admission/data}" class="btn btn-primary">📊 录取数据</a>
+            <a th:href="@{/recommend/index}" class="btn btn-success">🤖 智能推荐</a>
+            <a th:href="@{/volunteer/fill}" class="btn btn-warning">✍️ 志愿填报</a>
+        </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+        <a th:href="@{/college/list}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>🏫 院校查询</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">按省份、层次、类型筛选院校，查看详细信息</p>
+        </a>
+        <a th:href="@{/major/list}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>📚 专业查询</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">查询专业信息、选科要求、培养方向</p>
+        </a>
+        <a th:href="@{/admission/data}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>📊 历年录取数据</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">查看近三年录取分数、位次、招生人数</p>
+        </a>
+        <a th:href="@{/recommend/index}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>🤖 智能推荐</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">基于位次分析，生成冲稳保志愿方案</p>
+        </a>
+        <a th:href="@{/volunteer/fill}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>✍️ 模拟填报</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">添加、排序、保存志愿，实时风险检测</p>
+        </a>
+        <a th:href="@{/volunteer/export}" class="card" style="text-decoration:none; color:inherit;">
+            <h3>📄 志愿导出</h3>
+            <p style="color:#6b7280; margin-top:0.5rem;">将志愿方案导出为PDF文件</p>
+        </a>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('历年录取数据')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <h2 class="card-header">历年录取数据</h2>
+
+        <form class="filter-bar" th:action="@{/admission/data}" method="get">
+            <div class="form-group">
+                <select name="collegeId" class="form-control">
+                    <option value="">全部院校</option>
+                    <option th:each="c : ${colleges}"
+                            th:value="${c.id}"
+                            th:text="${c.name}"
+                            th:selected="${collegeId != null && collegeId == c.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <select name="majorId" class="form-control">
+                    <option value="">全部专业</option>
+                    <option th:each="m : ${majors}"
+                            th:value="${m.id}"
+                            th:text="${m.name}"
+                            th:selected="${majorId != null && majorId == m.id}">
+                    </option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="number" name="year" class="form-control" placeholder="录取年份" th:value="${year}">
+            </div>
+            <button type="submit" class="btn btn-primary">查询</button>
+            <a th:href="@{/admission/data}" class="btn btn-outline">重置</a>
+        </form>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>院校名称</th>
+                    <th>专业名称</th>
+                    <th>录取年份</th>
+                    <th>最低分数</th>
+                    <th>最低位次</th>
+                    <th>招生人数</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="r : ${page.records}">
+                    <td th:text="${r.collegeName}"></td>
+                    <td th:text="${r.majorName}"></td>
+                    <td th:text="${r.year}"></td>
+                    <td th:text="${r.minScore}"></td>
+                    <td th:text="${r.minRank}"></td>
+                    <td th:text="${r.enrollment}"></td>
+                </tr>
+                <tr th:if="${page.records.empty}">
+                    <td colspan="6" style="text-align:center; color:#9ca3af;">暂无数据</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="text-align:center; color:#6b7280; font-size:0.85rem; margin-bottom:0.5rem;" th:if="${page.pages > 0}">
+            第 <span th:text="${page.current}"></span> / <span th:text="${page.pages}"></span> 页，共 <span th:text="${page.total}"></span> 条
+        </div>
+        <ul class="pagination" th:if="${page.pages > 0}">
+            <li th:if="${page.current > 1}">
+                <a th:href="@{/admission/data(pageNum=${page.current - 1}, collegeId=${collegeId}, majorId=${majorId}, year=${year})}">上一页</a>
+            </li>
+            <li th:if="${page.pages > 1}">
+                <a th:href="@{/admission/data(pageNum=1, collegeId=${collegeId}, majorId=${majorId}, year=${year})}" th:classappend="${page.current == 1} ? 'active' : ''">1</a>
+            </li>
+            <li th:if="${page.current > 4 && page.pages > 5}"><span>...</span></li>
+            <th:block th:with="start=${page.current > 3} ? ${page.current - 2} : 2, end=${page.current < page.pages - 2} ? ${page.current + 2} : ${page.pages - 1}">
+                <li th:each="i : ${#numbers.sequence(start, end)}" th:if="${i > 1 && i < page.pages}">
+                    <a th:href="@{/admission/data(pageNum=${i}, collegeId=${collegeId}, majorId=${majorId}, year=${year})}" th:classappend="${i == page.current} ? 'active' : ''" th:text="${i}"></a>
+                </li>
+            </th:block>
+            <li th:if="${page.current < page.pages - 3 && page.pages > 5}"><span>...</span></li>
+            <li th:if="${page.pages > 1}">
+                <a th:href="@{/admission/data(pageNum=${page.pages}, collegeId=${collegeId}, majorId=${majorId}, year=${year})}" th:classappend="${page.current == page.pages} ? 'active' : ''" th:text="${page.pages}"></a>
+            </li>
+            <li th:if="${page.current < page.pages}">
+                <a th:href="@{/admission/data(pageNum=${page.current + 1}, collegeId=${collegeId}, majorId=${majorId}, year=${year})}">下一页</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>

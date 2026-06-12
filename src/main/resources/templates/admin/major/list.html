@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/common :: head('专业管理')"></head>
+<body>
+<nav th:replace="fragments/common :: navbar"></nav>
+
+<div class="container">
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 style="margin:0;">专业管理</h2>
+            <div style="display:flex; gap:0.5rem;">
+                <a th:href="@{/admin/major/add}" class="btn btn-primary btn-sm">+ 新增专业</a>
+                <a th:href="@{/admin/index}" class="btn btn-outline btn-sm">返回</a>
+            </div>
+        </div>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>专业名称</th>
+                    <th>所属院校</th>
+                    <th>适配科类</th>
+                    <th>学制</th>
+                    <th>学费</th>
+                    <th>操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="m : ${page.records}">
+                    <td th:text="${m.id}"></td>
+                    <td th:text="${m.name}"></td>
+                    <td th:text="${m.collegeName}"></td>
+                    <td th:text="${m.subjectType}"></td>
+                    <td th:text="${m.duration}"></td>
+                    <td>
+                        <span th:if="${m.tuition != null}" th:text="${#numbers.formatDecimal(m.tuition, 1, 2)}"></span>
+                        <span th:unless="${m.tuition != null}">-</span>
+                    </td>
+                    <td style="display:flex; gap:0.25rem;">
+                        <a th:href="@{/admin/major/edit/} + ${m.id}" class="btn btn-outline btn-sm">编辑</a>
+                        <form th:action="@{/admin/major/delete/} + ${m.id}" method="post" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm btn-delete">删除</button>
+                        </form>
+                    </td>
+                </tr>
+                <tr th:if="${page.records.empty}">
+                    <td colspan="7" style="text-align:center; color:#9ca3af;">暂无数据</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="text-align:center; color:#6b7280; font-size:0.85rem; margin-bottom:0.5rem;" th:if="${page.pages > 0}">
+            第 <span th:text="${page.current}"></span> / <span th:text="${page.pages}"></span> 页，共 <span th:text="${page.total}"></span> 条
+        </div>
+        <ul class="pagination" th:if="${page.pages > 0}">
+            <li th:if="${page.current > 1}">
+                <a th:href="@{/admin/major/list(pageNum=${page.current - 1})}">上一页</a>
+            </li>
+            <li th:if="${page.pages > 1}">
+                <a th:href="@{/admin/major/list(pageNum=1)}" th:classappend="${page.current == 1} ? 'active' : ''">1</a>
+            </li>
+            <li th:if="${page.current > 4 && page.pages > 5}"><span>...</span></li>
+            <th:block th:with="start=${page.current > 3} ? ${page.current - 2} : 2, end=${page.current < page.pages - 2} ? ${page.current + 2} : ${page.pages - 1}">
+                <li th:each="i : ${#numbers.sequence(start, end)}" th:if="${i > 1 && i < page.pages}">
+                    <a th:href="@{/admin/major/list(pageNum=${i})}" th:classappend="${i == page.current} ? 'active' : ''" th:text="${i}"></a>
+                </li>
+            </th:block>
+            <li th:if="${page.current < page.pages - 3 && page.pages > 5}"><span>...</span></li>
+            <li th:if="${page.pages > 1}">
+                <a th:href="@{/admin/major/list(pageNum=${page.pages})}" th:classappend="${page.current == page.pages} ? 'active' : ''" th:text="${page.pages}"></a>
+            </li>
+            <li th:if="${page.current < page.pages}">
+                <a th:href="@{/admin/major/list(pageNum=${page.current + 1})}">下一页</a>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<footer th:replace="fragments/common :: footer"></footer>
+</body>
+</html>
